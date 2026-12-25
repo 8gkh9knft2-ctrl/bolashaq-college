@@ -1,0 +1,287 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1555b7">
+<title>Bolashaq College</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6fc;color:#172b4d;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:linear-gradient(135deg,#10499d,#2679df);color:white;padding:28px 22px 35px;border-radius:0 0 28px 28px}
+.brand{font-size:13px;letter-spacing:2px;font-weight:800}
+h1{font-size:28px;margin:15px 0 8px}
+header p{color:#dceaff;font-size:14px;line-height:1.5}
+.lang{float:right;background:#ffffff25;border:1px solid #ffffff66;color:white;padding:8px 13px;border-radius:12px}
+main{padding:20px 16px 100px;max-width:600px;margin:auto}
+.card{background:white;padding:19px;border-radius:19px;margin-bottom:15px;box-shadow:0 4px 18px #183b6710}
+h2{font-size:20px;margin:0 0 14px}
+h3{font-size:16px;margin:0 0 8px}
+p{line-height:1.5}
+button{border:0;background:#1762c5;color:white;border-radius:12px;padding:13px 16px;font-size:15px;font-weight:650;cursor:pointer}
+button.secondary{background:#eaf1fc;color:#1756a6}
+button.danger{background:#ffe8e8;color:#bd3434}
+button:active{opacity:.8}
+.full{width:100%;margin-top:10px}
+input,select{width:100%;padding:14px;margin:7px 0 13px;border:1px solid #dce3ef;border-radius:11px;font-size:15px;background:#fff;color:#172b4d}
+label{font-size:13px;font-weight:650}
+.item{padding:14px;border:1px solid #e1e9f5;border-radius:13px;margin:10px 0}
+.item p{font-size:13px;color:#65758d;margin:5px 0}
+.tag{display:inline-block;background:#e8f1ff;color:#1458ad;border-radius:20px;padding:5px 10px;font-size:11px;font-weight:700}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:#edf4ff;padding:15px;border-radius:13px}
+.stat strong{display:block;font-size:25px;color:#1559b2}
+nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:12px 5px calc(12px + env(safe-area-inset-bottom));box-shadow:0 -3px 20px #183b6712}
+nav button{background:transparent;color:#63748e;font-size:11px;padding:8px 5px}
+nav button.active{color:#155fc0}
+.page{display:none}
+.page.active{display:block}
+.muted{color:#75839a;font-size:13px}
+#notice{background:#e7f7ee;color:#176b3c;padding:12px;border-radius:10px;display:none;margin:12px 0}
+footer{text-align:center;color:#8795a9;font-size:11px;padding:20px}
+</style>
+</head>
+<body>
+
+<header>
+<button class="lang" onclick="toggleLang()">ҚАЗ / РУС</button>
+<div class="brand">✦ BOLASHAQ COLLEGE</div>
+<h1 id="welcome">Твоё будущее начинается здесь!</h1>
+<p id="subtitle">Прикаспийский колледж «Болашақ» · Актау</p>
+<button onclick="showPage('apply')" style="background:white;color:#1555ad" id="start">Подать заявку →</button>
+</header>
+
+<main>
+<div id="notice"></div>
+
+<section class="page active" id="home">
+<div class="card">
+<h2 id="aboutTitle">Добро пожаловать!</h2>
+<p id="aboutText">Выбирай профессию, развивай навыки и создавай своё будущее вместе с Bolashaq College.</p>
+<span class="tag">ADMISSIONS · DEMO</span>
+</div>
+<div class="grid">
+<div class="stat"><strong>01</strong><span id="s1">Выбери профессию</span></div>
+<div class="stat"><strong>02</strong><span id="s2">Заполни анкету</span></div>
+<div class="stat"><strong>03</strong><span id="s3">Отправь заявку</span></div>
+<div class="stat"><strong>04</strong><span id="s4">Следи за статусом</span></div>
+</div>
+<div class="card" style="margin-top:15px">
+<h2 id="contactTitle">О колледже</h2>
+<p id="contactText">Прикаспийский колледж «Болашақ»</p>
+<p class="muted">Актау, 27-й микрорайон. Номер здания необходимо уточнить у колледжа.</p>
+</div>
+<button class="full" onclick="showPage('specialties')" id="specialBtn">Посмотреть специальности</button>
+</section>
+
+<section class="page" id="specialties">
+<div class="card">
+<h2 id="specialTitle">Специальности</h2>
+<p class="muted" id="specialInfo">Демонстрационный каталог. Актуальные программы уточняются в приёмной комиссии.</p>
+<input id="search" placeholder="Поиск..." oninput="renderSpecialties()">
+<div id="specialList"></div>
+</div>
+</section>
+
+<section class="page" id="apply">
+<div class="card">
+<h2 id="applyTitle">Анкета абитуриента</h2>
+<p class="muted" id="demoWarning">Используй только вымышленные данные для демонстрации.</p>
+<form id="applicationForm">
+<label id="nameLabel">ФИО (тестовое)</label>
+<input id="name" placeholder="Например: Тестовый Абитуриент" required>
+<label id="phoneLabel">Телефон (тестовый)</label>
+<input id="phone" placeholder="+7 700 000 00 00" required>
+<label id="educationLabel">Образование</label>
+<select id="education">
+<option>После 9 класса</option>
+<option>После 11 класса</option>
+</select>
+<label id="specLabel">Специальность</label>
+<select id="specSelect"></select>
+<label id="formLabel">Форма обучения</label>
+<select id="study">
+<option>Очная</option>
+<option>Заочная</option>
+</select>
+<label id="parentLabel">Контакт родителя (тестовый)</label>
+<input id="parent" placeholder="Имя родителя (вымышленное)">
+<button class="full" type="submit" id="sendBtn">Отправить демо-заявку</button>
+</form>
+</div>
+</section>
+
+<section class="page" id="parentPage">
+<div class="card">
+<h2 id="parentTitle">Кабинет родителя</h2>
+<p class="muted" id="parentInfo">Просмотр демонстрационных заявок ребёнка.</p>
+<div id="parentList"></div>
+</div>
+</section>
+
+<section class="page" id="admin">
+<div class="card">
+<h2 id="adminTitle">Панель администратора</h2>
+<p class="muted">Демонстрационный режим · Без реальной системы приёма.</p>
+<div class="grid">
+<div class="stat"><strong id="total">0</strong>Всего заявок</div>
+<div class="stat"><strong id="pending">0</strong>Новых</div>
+</div>
+<div id="adminList"></div>
+</div>
+</section>
+
+<section class="page" id="profile">
+<div class="card">
+<h2 id="profileTitle">Выбор кабинета</h2>
+<p class="muted">Это учебная демонстрация ролей, а не настоящая авторизация.</p>
+<button class="full" onclick="showPage('apply')">🎓 Абитуриент</button>
+<button class="full secondary" onclick="showPage('parentPage')">👨‍👩‍👧 Родитель</button>
+<button class="full secondary" onclick="showPage('admin')">🛡 Администратор</button>
+</div>
+</section>
+<footer>BOLASHAQ COLLEGE · MOBILE DEMO</footer>
+</main>
+
+<nav>
+<button class="active" onclick="showPage('home',this)">⌂<br>Главная</button>
+<button onclick="showPage('specialties',this)">▦<br>Каталог</button>
+<button onclick="showPage('apply',this)">＋<br>Заявка</button>
+<button onclick="showPage('parentPage',this)">♧<br>Родитель</button>
+<button onclick="showPage('profile',this)">◎<br>Профиль</button>
+</nav>
+
+<script>
+const specialties=[
+{ru:"Программное обеспечение",kz:"Бағдарламалық қамтамасыз ету"},
+{ru:"Вычислительная техника и сети",kz:"Есептеу техникасы және желілер"},
+{ru:"Архитектура",kz:"Сәулет"},
+{ru:"Эксплуатация оборудования",kz:"Жабдықтарды пайдалану"}
+];
+let lang="ru";
+let applications=JSON.parse(localStorage.getItem("bolashaq_demo")||"[]");
+
+const words={
+ru:{
+welcome:"Твоё будущее начинается здесь!",
+subtitle:"Прикаспийский колледж «Болашақ» · Актау",
+start:"Подать заявку →",aboutTitle:"Добро пожаловать!",
+aboutText:"Выбирай профессию, развивай навыки и создавай своё будущее вместе с Bolashaq College.",
+s1:"Выбери профессию",s2:"Заполни анкету",s3:"Отправь заявку",s4:"Следи за статусом",
+contactTitle:"О колледже",contactText:"Прикаспийский колледж «Болашақ»",
+specialTitle:"Специальности",specialInfo:"Демонстрационный каталог. Актуальные программы уточняются в приёмной комиссии.",
+applyTitle:"Анкета абитуриента",demoWarning:"Используй только вымышленные данные для демонстрации.",
+nameLabel:"ФИО (тестовое)",phoneLabel:"Телефон (тестовый)",educationLabel:"Образование",
+specLabel:"Специальность",formLabel:"Форма обучения",parentLabel:"Контакт родителя (тестовый)",
+sendBtn:"Отправить демо-заявку",parentTitle:"Кабинет родителя",
+parentInfo:"Просмотр демонстрационных заявок ребёнка.",adminTitle:"Панель администратора",
+profileTitle:"Выбор кабинета",specialBtn:"Посмотреть специальности"
+},
+kz:{
+welcome:"Сенің болашағың осы жерден басталады!",
+subtitle:"Каспий маңы «Болашақ» колледжі · Ақтау",
+start:"Өтінім беру →",aboutTitle:"Қош келдіңіз!",
+aboutText:"Мамандық таңдап, дағдыларыңды дамытып, болашағыңды Bolashaq College-пен бірге құр.",
+s1:"Мамандық таңда",s2:"Сауалнаманы толтыр",s3:"Өтінім жібер",s4:"Мәртебені бақыла",
+contactTitle:"Колледж туралы",contactText:"Каспий маңы «Болашақ» колледжі",
+specialTitle:"Мамандықтар",specialInfo:"Демонстрациялық каталог. Қолданыстағы бағдарламаларды қабылдау комиссиясынан нақтылаңыз.",
+applyTitle:"Талапкер сауалнамасы",demoWarning:"Демонстрация үшін тек ойдан шығарылған деректерді қолданыңыз.",
+nameLabel:"Аты-жөні (тест)",phoneLabel:"Телефон (тест)",educationLabel:"Білімі",
+specLabel:"Мамандық",formLabel:"Оқу түрі",parentLabel:"Ата-ананың байланысы (тест)",
+sendBtn:"Демо-өтінім жіберу",parentTitle:"Ата-ана кабинеті",
+parentInfo:"Баланың демонстрациялық өтінімдерін көру.",adminTitle:"Әкімші панелі",
+profileTitle:"Кабинетті таңдау",specialBtn:"Мамандықтарды көру"
+}};
+
+function toggleLang(){
+lang=lang==="ru"?"kz":"ru";
+document.documentElement.lang=lang;
+Object.keys(words[lang]).forEach(id=>{
+let el=document.getElementById(id);
+if(el)el.textContent=words[lang][id];
+});
+renderSpecialties();
+renderSelect();
+}
+
+function showPage(id,button){
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+if(button)button.classList.add("active");
+if(id==="admin")renderAdmin();
+if(id==="parentPage")renderParent();
+window.scrollTo(0,0);
+}
+
+function renderSpecialties(){
+let q=(document.getElementById("search").value||"").toLowerCase();
+document.getElementById("specialList").innerHTML=specialties
+.filter(s=>(s[lang]).toLowerCase().includes(q))
+.map((s,i)=>`<div class="item"><h3>${s[lang]}</h3><p>Демонстрационное направление</p><button onclick="chooseSpec(${i})">${lang==="ru"?"Выбрать":"Таңдау"}</button></div>`).join("");
+}
+
+function renderSelect(){
+document.getElementById("specSelect").innerHTML=specialties.map(s=>`<option>${s[lang]}</option>`).join("");
+}
+function chooseSpec(i){
+renderSelect();
+document.getElementById("specSelect").selectedIndex=i;
+showPage("apply");
+}
+
+document.getElementById("applicationForm").addEventListener("submit",e=>{
+e.preventDefault();
+const item={
+id:Date.now(),
+name:document.getElementById("name").value,
+phone:document.getElementById("phone").value,
+education:document.getElementById("education").value,
+specialty:document.getElementById("specSelect").value,
+parent:document.getElementById("parent").value,
+status:"Новая"
+};
+applications.push(item);
+localStorage.setItem("bolashaq_demo",JSON.stringify(applications));
+document.getElementById("notice").textContent=lang==="ru"?"Демо-заявка успешно создана!":"Демо-өтінім сәтті жасалды!";
+document.getElementById("notice").style.display="block";
+e.target.reset();
+renderAdmin();
+window.scrollTo(0,0);
+});
+
+function renderAdmin(){
+document.getElementById("total").textContent=applications.length;
+document.getElementById("pending").textContent=applications.filter(a=>a.status==="Новая").length;
+document.getElementById("adminList").innerHTML=applications.length?applications.map(a=>`
+<div class="item">
+<h3>${a.name}</h3><p>${a.specialty}</p><p>${a.education}</p>
+<span class="tag">${a.status}</span>
+<select onchange="changeStatus(${a.id},this.value)">
+<option ${a.status==="Новая"?"selected":""}>Новая</option>
+<option ${a.status==="На рассмотрении"?"selected":""}>На рассмотрении</option>
+<option ${a.status==="Одобрена"?"selected":""}>Одобрена</option>
+<option ${a.status==="Отклонена"?"selected":""}>Отклонена</option>
+</select>
+<button class="danger" onclick="deleteApp(${a.id})">Удалить</button>
+</div>`).join(""):"<p>Пока заявок нет.</p>";
+}
+function renderParent(){
+document.getElementById("parentList").innerHTML=applications.length?applications.map(a=>`<div class="item"><h3>${a.name}</h3><p>${a.specialty}</p><span class="tag">${a.status}</span></div>`).join(""):"<p>Демонстрационных заявок пока нет.</p>";
+}
+function changeStatus(id,status){
+applications=applications.map(a=>a.id===id?{...a,status}:a);
+localStorage.setItem("bolashaq_demo",JSON.stringify(applications));
+renderAdmin();renderParent();
+}
+function deleteApp(id){
+applications=applications.filter(a=>a.id!==id);
+localStorage.setItem("bolashaq_demo",JSON.stringify(applications));
+renderAdmin();renderParent();
+}
+renderSpecialties();
+renderSelect();
+</script>
+</body>
+</html>
